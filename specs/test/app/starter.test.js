@@ -22,6 +22,13 @@ describe('the starter prototype', () => {
     assert.match(response.body, /class="nhsw-site-footer"/)
   })
 
+  it('lays the page out in the 960px width container, with the header, banner and footer to match', async () => {
+    const { body } = await prototype.get('/')
+    assert.match(body, /<div class="nhsw-width-container">/)
+    assert.match(body, /nhsw-site-header__container nhsw-site-header__container--width/)
+    assert.doesNotMatch(body, /nhsw-fluid-container|__container--fluid/)
+  })
+
   for (const path of ['/stylesheets/main.css', '/scripts/main.js']) {
     it(`serves ${path}`, async () => {
       assert.equal((await prototype.get(path)).status, 200)

@@ -15,7 +15,7 @@
 
   {% block header %}
   <header class="nhsw-site-header">
-    <div class="nhsw-site-header__container nhsw-site-header__container--fluid">
+    <div class="nhsw-site-header__container nhsw-site-header__container--width">
       <div class="nhsw-site-header__top">
         <a class="nhsw-site-header__brand" href="/">
           <span class="nhsw-site-header__logo"><img src="/assets/nhsw-logo.svg" alt="Digital Health and Care Wales"></span>
@@ -27,11 +27,11 @@
   {% endblock %}
 
   {% block phaseBanner %}
-    {{ nhswPhaseBanner({ tag: "Prototype", text: "This is a prototype used for research. It is not a real service." }) }}
+    {{ nhswPhaseBanner({ tag: "Prototype", text: "This is a prototype used for research. It is not a real service.", containerClasses: "nhsw-phase-banner__container--width" }) }}
   {% endblock %}
 
   <main class="nhsw-main-wrapper" id="maincontent">
-    <div class="nhsw-fluid-container">
+    <div class="nhsw-width-container">
       {% block beforeContent %}{% endblock %}
       {% block content %}{% endblock %}
     </div>
@@ -39,6 +39,7 @@
 
   {% block footer %}
     {{ nhswFooter({
+      containerClasses: "nhsw-site-footer__container--width",
       links: [
         { text: "Home", href: "/" },
         { text: "Reset data", href: "/prototype-admin/reset?returnPage=" + (currentPage | urlencode) }

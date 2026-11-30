@@ -49,6 +49,7 @@ export async function createApp({ prototypeDirectory, environment = process.env,
   app.use(securityHeaders(production))
   app.use('/nhsw', express.static(join(designSystemDirectory, 'dist')))
   app.use('/assets', express.static(join(kitDirectory, 'assets')))
+  app.use('/assets', express.static(join(designSystemDirectory, 'dist/assets')))
   app.use(express.urlencoded({ extended: true, limit: '2mb', parameterLimit: 10000 }))
 
   if (production) {

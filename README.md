@@ -116,6 +116,6 @@ a pull request with two reviewers. Releases follow
 
 The code is available under the [MIT licence](LICENSE).
 
-The Digital Health and Care Wales and NHS Wales logos in `src/kit/assets` are not
-covered by that licence. Do not use them without permission from the owner. The
+The Digital Health and Care Wales and NHS Wales logos, which come from the
+`dhcw-design-system` package, are not covered by that licence. Do not use them without permission from the owner. The
 Roboto font files are licensed separately by their authors.
